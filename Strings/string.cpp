@@ -233,16 +233,19 @@ string longestCommonPrefix(vector<string> &strs)
     return strs[0];
 }
 
-string keyGenerate(const string& word) {
-    
+string keyGenerate(const string &word)
+{
+
     int freq[26] = {0};
 
-    for(char ch : word) {
+    for (char ch : word)
+    {
         freq[ch - 'a']++;
     }
 
     string key = "";
-    for(int i = 0; i < 26; i++) {
+    for (int i = 0; i < 26; i++)
+    {
         key += '#' + to_string(freq[i]);
     }
 
@@ -300,9 +303,98 @@ vector<vector<string>> groupAnagrams(vector<string> &strs)
     return result;
 }
 
+bool repeatedSubstringPattern(string s)
+{
+    /*
+    int n = s.size();
+
+    for(int len = 1; len <= n / 2; len++) {
+
+        // substring must divide string evenly
+        if(n % len != 0) continue;
+
+        bool isValid = true;
+        for(int i = len; i < n; i++) {
+            if(s[i] != s[i % len]) {
+                isValid = false;
+                break;
+            }
+        }
+
+        if(isValid) return true;
+    }
+    return false;
+    */
+
+    // Quickest appraoch -> O(n)
+    string doubled = s + s;
+    return doubled.substr(1, doubled.size() - 2).find(s) != string::npos;
+}
+
+string reverseWords(string s)
+{
+
+    /*
+    // Brute Force
+    // T.C = O(n)
+    // S.C = O(n)
+    stringstream ss(s);
+    vector<string> words;
+    string word;
+
+    // O(n)
+    while(ss >> word) {
+        words.push_back(word);
+    }
+
+    string ans = "";
+    // O(n)
+    for(int i = words.size() - 1; i >= 0; i--) {
+        ans += words[i];
+
+        if(i != 0) ans += " ";
+    }
+
+    return ans;
+    */
+
+    // Optimal Approach - Two Pointer Approach
+
+    int i = s.size() - 1;
+    string ans = "";
+
+    while (i >= 0)
+    {
+
+        // Finds ending of the word
+        while (i >= 0 && s[i] == ' ')
+        {
+            i--;
+        }
+
+        int end = i;
+
+        // Finds beginning of the word
+        while (i >= 0 && s[i] != ' ')
+        {
+            i--;
+        }
+
+        // If words in ans, then append space first
+        if (!ans.empty())
+        {
+            ans += ' ';
+        }
+
+        // extract the word
+        ans += s.substr(i + 1, end - i);
+    }
+    return ans;
+}
+
 int main()
 {
-    // string s = "A man, a plan, a canal: Panama";
+    string s = "A man, a plan, a canal: Panama";
 
     // if (isPalindrome(s))
     //     cout << "True" << endl;
@@ -323,10 +415,18 @@ int main()
     // if(isIsomorphic(s, t)) cout<< "True" << endl;
     // else cout<< "False" << endl;
 
-    vector<char> chars = {'a', 'a', 'b', 'b', 'c', 'c', 'c'};
-    int ans = compress(chars);
+    // vector<char> chars = {'a', 'a', 'b', 'b', 'c', 'c', 'c'};
+    // int ans = compress(chars);
 
-    cout << "New Length = " << ans << endl;
+    // cout << "New Length = " << ans << endl;
+
+    // string s = "ababa";
+    // if(repeatedSubstringPattern(s)) {
+    //     cout<< "TRUE" << endl;
+    // } else cout<< "FALSE" << endl;
+
+    string ans = reverseWords(s);
+    cout << ans << endl;
 
     return 0;
 }
