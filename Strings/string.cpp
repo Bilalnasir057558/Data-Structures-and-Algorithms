@@ -392,9 +392,88 @@ string reverseWords(string s)
     return ans;
 }
 
+int myAtoi(string s)
+{
+    // Optimal - Single Pass Approach
+    int n = s.size();
+    long long result = 0;
+    int sign = 1;
+    int i = 0;
+
+    // Step 1: Skip leading spaces
+    while (i < n && s[i] == ' ')
+    {
+        i++;
+    }
+
+    // Step 2: Check sign
+    if (i < n && s[i] == '-')
+    {
+        sign = -1;
+        i++;
+    }
+
+
+    // Step 3: Convert digits
+
+    // Different limits for positive and negative numbers
+    long long limit = sign == 1 ? INT_MAX : 2147483648LL;
+    while (i < n && isdigit(s[i]))
+    {
+        int digit = s[i] - '0';
+
+        // Step 4: Check overflow before updating
+        if((result > limit / 10) ||
+            (result == limit / 10 && digit > limit % 10)) {
+                return sign == 1 ? INT_MAX : INT_MIN;
+            }
+
+
+        result = result * 10 + digit;
+        i++;
+    }
+
+    return sign * result;
+}
+
+
+bool isPalindrome(string subStr) {
+        int start = 0; 
+        int end = subStr.size() - 1;
+
+        while(start < end) {
+            if(subStr[start] != subStr[end]) {
+                return false;
+            }
+            start++;
+            end--;
+        }
+        return true;
+    }
+
+string longestPalindrome(string s) {
+        string result;
+        int n = s.size();
+
+        if(n == 1) return s;
+
+        for(int i = 0; i < n; i++) {
+            for(int j = i; j < n; j++) {
+
+                string subStr = s.substr(i, j - i + 1);
+                if(isPalindrome(subStr)) {
+                    if(j - i + 1 > result.size()) {
+                        result = subStr;
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
 int main()
 {
-    string s = "A man, a plan, a canal: Panama";
+    // string s = "A man, a plan, a canal: Panama";
 
     // if (isPalindrome(s))
     //     cout << "True" << endl;
@@ -425,8 +504,11 @@ int main()
     //     cout<< "TRUE" << endl;
     // } else cout<< "FALSE" << endl;
 
-    string ans = reverseWords(s);
-    cout << ans << endl;
+    // string ans = reverseWords(s);
+    // cout << ans << endl;
+
+    string s = "    -042cdfad";
+    cout << myAtoi(s) << endl;
 
     return 0;
 }
