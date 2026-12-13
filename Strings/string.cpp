@@ -413,7 +413,6 @@ int myAtoi(string s)
         i++;
     }
 
-
     // Step 3: Convert digits
 
     // Different limits for positive and negative numbers
@@ -423,11 +422,11 @@ int myAtoi(string s)
         int digit = s[i] - '0';
 
         // Step 4: Check overflow before updating
-        if((result > limit / 10) ||
-            (result == limit / 10 && digit > limit % 10)) {
-                return sign == 1 ? INT_MAX : INT_MIN;
-            }
-
+        if ((result > limit / 10) ||
+            (result == limit / 10 && digit > limit % 10))
+        {
+            return sign == 1 ? INT_MAX : INT_MIN;
+        }
 
         result = result * 10 + digit;
         i++;
@@ -436,22 +435,50 @@ int myAtoi(string s)
     return sign * result;
 }
 
+/*
+bool isPalindrome(string subStr)
+{
+    int start = 0;
+    int end = subStr.size() - 1;
 
-bool isPalindrome(string subStr) {
-        int start = 0; 
-        int end = subStr.size() - 1;
-
-        while(start < end) {
-            if(subStr[start] != subStr[end]) {
-                return false;
-            }
-            start++;
-            end--;
+    while (start < end)
+    {
+        if (subStr[start] != subStr[end])
+        {
+            return false;
         }
-        return true;
+        start++;
+        end--;
+    }
+    return true;
+}
+*/
+
+
+void expand(string& s, int left, int right, int &start, int &maxLen) {
+    
+    while(left >= 0 && right < s.size() 
+    && s[left] == s[right]) {
+
+        int len = right - left + 1;
+
+        if(len > maxLen) {
+            maxLen = len;
+            start = left;
+        }
+
+        left--;
+        right++;
     }
 
-string longestPalindrome(string s) {
+}
+
+
+string longestPalindrome(string s)
+{
+
+    /*
+    // Brute Force -> O(n^2)
         string result;
         int n = s.size();
 
@@ -469,7 +496,25 @@ string longestPalindrome(string s) {
             }
         }
         return result;
+        */
+
+    // Better Approach
+    // O(n^2) but iterations less than it b/c expanding would not take exact O(n) 
+    int n = s.size();
+    int start = 0;
+    int maxLen = 1;
+    for(int i = 0; i < n; i++) {
+
+        // expand around one center -> odd length palindrome
+        expand(s, i, i, start, maxLen);
+
+        // expand around one center -> odd length palindrome
+        expand(s, i, i + 1, start, maxLen);
     }
+
+    return s.substr(start, maxLen);
+
+}
 
 int main()
 {
@@ -507,8 +552,11 @@ int main()
     // string ans = reverseWords(s);
     // cout << ans << endl;
 
-    string s = "    -042cdfad";
-    cout << myAtoi(s) << endl;
+    // string s = "    -042cdfad";
+    // cout << myAtoi(s) << endl;
+
+    string s = "babad";
+    cout<< longestPalindrome(s) << endl;
 
     return 0;
 }
