@@ -60,6 +60,7 @@ Node *reverseList(Node *head)
 }
 
 Node* middleNode(Node* head) {
+    /*
     int count = 0;
 
     Node* ptr = head;
@@ -82,6 +83,86 @@ Node* middleNode(Node* head) {
     }
 
     return nullptr;  
+
+    */
+
+    Node* slow = head;
+    Node* fast = head;
+
+    while(fast != nullptr && fast->next != nullptr) {
+        slow = slow->next;
+        fast = fast->next->next;
+    }
+
+    return slow;
+}
+
+Node* merge(Node* list1, Node* list2) {
+
+    Node dummy(0);
+    Node* tail = &dummy;
+
+    while(list1 != nullptr && list2 != nullptr) {
+        if(list1->data <= list2->data) {
+            tail->next = list1;
+            list1 = list1->next;
+        } else {
+            tail->next = list2;
+            list2 = list2->next;
+        }
+
+        tail = tail->next;
+    }
+    
+
+    if(list1 != nullptr) {
+        tail->next = list1;
+    } else {
+        tail->next = list2;
+    }
+
+    tail = tail->next;
+    
+
+    return dummy.next;
+}
+
+bool hasCycle(Node *head) {
+    
+    /*
+    // Using hash maps
+    unordered_map<Node* , int> mp;
+
+    Node* ptr = head;
+    while(ptr != nullptr) {
+
+        if(mp.find(ptr) != mp.end()) {
+            return true;
+        }
+
+        mp[ptr]++;
+    }
+
+    return false;
+    */
+
+    // Optimal Approach 
+    // Fast and slow pointer
+    Node* slow = head;
+    Node* fast = head;
+
+    while(fast != nullptr && fast->next != nullptr) {
+
+        if(slow == fast) {
+            return true;
+        }
+
+        slow = slow->next;
+        fast = fast->next->next;
+    } 
+
+    return false;
+
 }
 
 int main()
@@ -89,11 +170,15 @@ int main()
     Node *temp = new Node(1);
     cout << temp->data << endl;
 
-    vector<int> v = {1, 2, 3, 4, 5};
-    Node *head = convertArrayToLL(v);
+    vector<int> v = {10, 20, 40};
+    vector<int> w = {10, 30, 50};
+    Node* head = convertArrayToLL(v);
+    Node* head2 = convertArrayToLL(w);
+
     // Node* newHead = reverseList(head);
-    Node* middle = middleNode(head);
-    Node *ptr = middle;
+    // Node* middle = middleNode(head);
+    Node* mergedHead = merge(head, head2);
+    Node* ptr = mergedHead;
 
     while (ptr != nullptr)
     {
